@@ -1,0 +1,4 @@
+# Cópia antiga da landing, aposentada em 25/12/2026: vai para a home de wordchats.com.br.
+# O .htaccess desta pasta substitui as regras de rewrite da raiz; por isso a regra se repete aqui.
+RewriteEngine On
+RewriteRule ^ https://wordchats.com.br/ [R=301,L]

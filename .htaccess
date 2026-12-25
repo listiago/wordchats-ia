@@ -54,6 +54,12 @@ Options -Indexes
 # Ativar Rewrite Engine
 RewriteEngine On
 
+# Site aposentado em 25/12/2026: tudo vai para a home de wordchats.com.br (301 = mudança definitiva).
+# robots.txt, sitemap.xml e .well-known ficam de fora: o Google precisa reler o endereço e o SSL precisa renovar.
+# A pasta /producao tem .htaccess próprio com a mesma regra. Manter o redirecionamento por pelo menos um ano.
+RewriteCond %{REQUEST_URI} !^/(?:\.well-known/|robots\.txt$|sitemap\.xml$)
+RewriteRule ^ https://wordchats.com.br/ [R=301,L]
+
 # Forçar HTTPS (se houver SSL)
 # RewriteCond %{HTTPS} off
 # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
